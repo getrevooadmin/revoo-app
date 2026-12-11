@@ -39,7 +39,7 @@ jobs:
       - name: Setup supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.2.0 # pinned: resolving "latest" hits GitHub API rate limits
 
       - name: Link Supabase Project & Push Migrations
         env:
