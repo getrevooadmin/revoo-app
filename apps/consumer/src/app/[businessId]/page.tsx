@@ -1,6 +1,8 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import posthog from 'posthog-js';
+import { isPostHogEnabled } from '@/lib/posthog';
 import { useParams, useRouter } from 'next/navigation';
 import { PhoneInputField } from '@feebli/components';
 import {
@@ -24,6 +26,11 @@ export default function ConsumerBusinessPage() {
   const router = useRouter();
   const businessId = params.businessId as string;
   const store = useConsumerStore();
+
+  // Customers are anonymous (no phone/PII sent); group visits by business.
+  useEffect(() => {
+    if (isPostHogEnabled() && businessId) posthog.group('business', businessId);
+  }, [businessId]);
 
   const { data: businesses = [] } = useBusinessesQuery();
   const { data: activeCampaign = null } = useActiveCampaignQuery(businessId);

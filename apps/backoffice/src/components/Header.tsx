@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
+import posthog from 'posthog-js';
+import { isPostHogEnabled } from '@/lib/posthog';
 import { supabase } from '../lib/supabase';
 import HomeIcon from '@mui/icons-material/Home';
 import CampaignIcon from '@mui/icons-material/Campaign';
@@ -47,6 +49,7 @@ export default function Header({ business, onOpenBusinessInfo, onOpenSettings }:
   const handleLogout = async () => {
     queryClient.clear();
     await supabase.auth.signOut();
+    if (isPostHogEnabled()) posthog.reset();
     router.push('/login');
   };
 

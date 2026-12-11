@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AuthGuard from '../components/AuthGuard';
+import PostHogIdentifier from '../components/PostHogIdentifier';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
@@ -17,6 +18,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthGuard>
+        <PostHogIdentifier />
         {children}
       </AuthGuard>
     </QueryClientProvider>
